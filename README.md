@@ -43,7 +43,3 @@ npm test
 ```
 
 ---
-
-
-   - `VITE_API_URL`: `https://<your-render-service>.onrender.com/api`
-4. Deploy — `client/vercel.json` handles React Router SPA rewrites automatically.

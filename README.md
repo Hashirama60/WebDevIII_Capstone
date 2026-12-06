@@ -44,34 +44,6 @@ npm test
 
 ---
 
-## Deploying to Get Your Live Links
 
-### Step 1: Push to GitHub
-```bash
-git init
-git add .
-git commit -m "Initial commit: UniMerch MERN capstone project"
-git branch -M main
-git remote add origin https://github.com/<your-username>/unimerch-capstone.git
-git push -u origin main
-```
-
-### Step 2: Create Free MongoDB Atlas Cluster
-1. Create a free M0 cluster on [MongoDB Atlas](https://www.mongodb.com/atlas).
-2. Add a database user and allow network access (`0.0.0.0/0` for Render).
-3. Copy your `MONGO_URI` connection string.
-
-### Step 3: Deploy Backend on Render
-1. Go to [Render](https://render.com) → **New +** → **Blueprint** (or **Web Service**) and connect your GitHub repo.
-2. Root directory: `server` · Build: `npm install` · Start: `npm start`.
-3. Set environment variables:
-   - `MONGO_URI`: your Atlas connection string
-   - `JWT_SECRET`: any long random string
-   - `CLIENT_URL`: your Vercel URL (e.g., `https://unimerch-capstone.vercel.app`)
-
-### Step 4: Deploy Frontend on Vercel
-1. Go to [Vercel](https://vercel.com) → **Add New Project** → import your GitHub repo.
-2. Set **Root Directory** to `client`.
-3. Add environment variable:
    - `VITE_API_URL`: `https://<your-render-service>.onrender.com/api`
 4. Deploy — `client/vercel.json` handles React Router SPA rewrites automatically.
